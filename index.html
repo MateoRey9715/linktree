@@ -1,0 +1,776 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Mate & Nata · @andamosviajandoco · Viajando Ando</title>
+  <meta name="description" content="Viajamos el mundo con presupuesto mochilero. Itinerarios, cotizaciones, guías y viajes grupales desde Colombia." />
+  <meta property="og:title" content="Mate & Nata · @andamosviajandoco · Viajando Ando" />
+  <meta property="og:description" content="Viajamos el mundo con presupuesto mochilero. Itinerarios, cotizaciones, guías y viajes grupales desde Colombia." />
+  <meta property="og:image" content="https://images.unsplash.com/photo-1539571696357-5a69c17a67c6?w=200&q=80" />
+  <meta property="og:url" content="https://andamosviajandoco.github.io/linktree" />
+  <meta property="og:type" content="website" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <link rel="canonical" href="https://andamosviajandoco.github.io/linktree" />
+  <link href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;600;700;800;900&display=swap" rel="stylesheet" />
+
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    :root {
+      --orange: #E8623A;
+      --navy:   #1E3A5F;
+      --beige:  #F5F0E8;
+      --white:  #FFFFFF;
+      --gray:   #6A6560;
+      --bg-from: #1E3A5F;
+      --bg-to:   #0d1f35;
+    }
+
+    html { scroll-behavior: smooth; }
+
+    body {
+      font-family: 'Nunito', sans-serif;
+      background: linear-gradient(160deg, var(--bg-from) 0%, var(--bg-to) 100%);
+      min-height: 100vh;
+      color: var(--white);
+      overflow-x: hidden;
+    }
+
+    /* Subtle background pattern */
+    body::before {
+      content: '';
+      position: fixed; inset: 0;
+      background-image:
+        radial-gradient(circle at 20% 20%, rgba(232,98,58,0.08) 0%, transparent 50%),
+        radial-gradient(circle at 80% 80%, rgba(30,58,95,0.3) 0%, transparent 50%);
+      pointer-events: none;
+      z-index: 0;
+    }
+
+    .page {
+      position: relative;
+      z-index: 1;
+      max-width: 480px;
+      margin: 0 auto;
+      padding: 32px 16px 60px;
+      display: flex;
+      flex-direction: column;
+      gap: 20px;
+    }
+
+    /* ── ANIMATIONS ── */
+    .fade-in {
+      opacity: 0;
+      transform: translateY(18px);
+      animation: fadeUp 0.55s ease forwards;
+    }
+    @keyframes fadeUp {
+      to { opacity: 1; transform: translateY(0); }
+    }
+    .d1 { animation-delay: 0.05s; }
+    .d2 { animation-delay: 0.15s; }
+    .d3 { animation-delay: 0.25s; }
+    .d4 { animation-delay: 0.35s; }
+    .d5 { animation-delay: 0.45s; }
+    .d6 { animation-delay: 0.55s; }
+    .d7 { animation-delay: 0.65s; }
+    .d8 { animation-delay: 0.75s; }
+
+    /* ══════════════════════════
+       SECCIÓN 1 — HERO PERFIL
+    ══════════════════════════ */
+    .hero {
+      background: rgba(255,255,255,0.06);
+      border: 1px solid rgba(255,255,255,0.1);
+      border-radius: 20px;
+      padding: 28px 24px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 12px;
+      text-align: center;
+      max-width: 380px;
+      width: 100%;
+      margin: 0 auto;
+    }
+
+    .avatar-wrap {
+      position: relative;
+      display: inline-block;
+    }
+
+    .avatar-logo {
+      width: 110px; height: 110px;
+      border-radius: 50%;
+      display: block;
+      filter: drop-shadow(0 4px 16px rgba(232,98,58,0.35));
+      transition: transform 0.3s ease, filter 0.3s ease;
+    }
+
+    .avatar-logo:hover {
+      transform: scale(1.06) rotate(2deg);
+      filter: drop-shadow(0 6px 24px rgba(232,98,58,0.55));
+    }
+
+    .avatar-badge {
+      position: absolute;
+      bottom: 4px; right: 4px;
+      font-size: 18px;
+      filter: drop-shadow(0 1px 3px rgba(0,0,0,0.4));
+    }
+
+    .hero-name {
+      font-size: 22px;
+      font-weight: 900;
+      color: var(--white);
+      line-height: 1.1;
+      letter-spacing: -0.3px;
+    }
+
+    .hero-handle {
+      font-size: 14px;
+      font-weight: 700;
+      color: var(--orange);
+      letter-spacing: 0.3px;
+    }
+
+    .hero-bio {
+      font-size: 13.5px;
+      font-weight: 600;
+      color: rgba(255,255,255,0.75);
+      line-height: 1.5;
+      max-width: 300px;
+    }
+
+    .badges {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 8px;
+      margin-top: 4px;
+    }
+
+    .badge {
+      background: rgba(255,255,255,0.1);
+      border: 1px solid rgba(255,255,255,0.18);
+      border-radius: 50px;
+      padding: 5px 13px;
+      font-size: 12px;
+      font-weight: 700;
+      color: var(--white);
+      white-space: nowrap;
+    }
+
+    /* ══════════════════════════
+       SECCIÓN 2 — REDES
+    ══════════════════════════ */
+    .social-row {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 12px;
+    }
+
+    .social-btn {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      padding: 14px 16px;
+      border-radius: 16px;
+      text-decoration: none;
+      color: var(--white);
+      transition: transform 0.2s ease, filter 0.2s ease;
+      border: 1px solid rgba(255,255,255,0.08);
+    }
+
+    .social-btn:hover {
+      transform: scale(1.03);
+      filter: brightness(1.12);
+    }
+
+    .social-btn.tiktok { background: #010101; }
+
+    .social-btn.instagram {
+      background: linear-gradient(135deg, #E1306C, #833AB4);
+    }
+
+    .social-icon {
+      width: 36px; height: 36px;
+      border-radius: 10px;
+      display: flex; align-items: center; justify-content: center;
+      background: rgba(255,255,255,0.12);
+      flex-shrink: 0;
+    }
+
+    .social-icon svg { width: 18px; height: 18px; fill: white; }
+
+    .social-text { flex: 1; min-width: 0; }
+    .social-name {
+      font-size: 12px;
+      font-weight: 800;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+    .social-sub {
+      font-size: 10.5px;
+      font-weight: 600;
+      color: rgba(255,255,255,0.65);
+      margin-top: 1px;
+    }
+
+    /* ══════════════════════════
+       SECCIÓN 3 — SITIO WEB
+    ══════════════════════════ */
+    .website-btn {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+      padding: 18px 22px;
+      border-radius: 18px;
+      background: var(--orange);
+      text-decoration: none;
+      color: var(--white);
+      border: 2px solid rgba(255,255,255,0.25);
+      position: relative;
+      overflow: hidden;
+      transition: transform 0.2s ease, filter 0.2s ease;
+      animation: pulseGlow 2.5s ease-in-out infinite;
+    }
+
+    @keyframes pulseGlow {
+      0%, 100% { box-shadow: 0 0 0 0 rgba(232,98,58,0.4), 0 4px 20px rgba(232,98,58,0.3); }
+      50%       { box-shadow: 0 0 0 8px rgba(232,98,58,0), 0 8px 30px rgba(232,98,58,0.5); }
+    }
+
+    .website-btn:hover {
+      transform: translateY(-2px);
+      filter: brightness(1.1);
+    }
+
+    .website-emoji { font-size: 28px; flex-shrink: 0; }
+
+    .website-text { flex: 1; }
+    .website-title {
+      font-size: 15px;
+      font-weight: 900;
+      letter-spacing: -0.2px;
+    }
+    .website-sub {
+      font-size: 11.5px;
+      font-weight: 600;
+      color: rgba(255,255,255,0.8);
+      margin-top: 2px;
+    }
+
+    .website-arrow {
+      font-size: 18px;
+      font-weight: 900;
+      opacity: 0.8;
+    }
+
+    /* ══════════════════════════
+       SECTION TITLE
+    ══════════════════════════ */
+    .section-title {
+      font-size: 11px;
+      font-weight: 800;
+      letter-spacing: 0.18em;
+      text-transform: uppercase;
+      color: rgba(255,255,255,0.5);
+      text-align: center;
+      padding: 4px 0 2px;
+    }
+
+    /* ══════════════════════════
+       SECCIÓN 4 — DEMOS GRID
+    ══════════════════════════ */
+    .demos-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 12px;
+    }
+
+    .demo-card {
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+      padding: 16px;
+      border-radius: 14px;
+      background: rgba(255,255,255,0.07);
+      border: 1px solid rgba(255,255,255,0.1);
+      text-decoration: none;
+      color: var(--white);
+      transition: background 0.2s, border-color 0.2s, transform 0.2s, box-shadow 0.2s;
+      position: relative;
+    }
+
+    .demo-card:hover {
+      background: rgba(255,255,255,0.14);
+      transform: translateY(-3px);
+    }
+
+    .demo-card[data-accent="teal"]:hover      { border-color: #0891B2; box-shadow: 0 6px 20px rgba(8,145,178,0.2); }
+    .demo-card[data-accent="orange"]:hover    { border-color: #E8623A; box-shadow: 0 6px 20px rgba(232,98,58,0.2); }
+    .demo-card[data-accent="green"]:hover     { border-color: #10B981; box-shadow: 0 6px 20px rgba(16,185,129,0.2); }
+    .demo-card[data-accent="purple"]:hover    { border-color: #7C3AED; box-shadow: 0 6px 20px rgba(124,58,237,0.2); }
+
+    .demo-top { display: flex; align-items: center; justify-content: space-between; }
+
+    .demo-emoji { font-size: 22px; }
+
+    .demo-badge {
+      font-size: 10px;
+      font-weight: 800;
+      padding: 3px 9px;
+      border-radius: 50px;
+      letter-spacing: 0.04em;
+    }
+
+    [data-accent="teal"]   .demo-badge { background: rgba(8,145,178,0.25);  color: #38BDF8; }
+    [data-accent="orange"] .demo-badge { background: rgba(232,98,58,0.25);  color: #FDBA74; }
+    [data-accent="green"]  .demo-badge { background: rgba(16,185,129,0.25); color: #6EE7B7; }
+    [data-accent="purple"] .demo-badge { background: rgba(124,58,237,0.25); color: #C4B5FD; }
+
+    .demo-title { font-size: 13px; font-weight: 800; line-height: 1.2; }
+    .demo-sub   { font-size: 11px; font-weight: 600; color: rgba(255,255,255,0.55); }
+
+    /* ══════════════════════════
+       SECCIÓN 5 — SERVICIOS
+    ══════════════════════════ */
+    .services-list {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    .service-btn {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+      padding: 14px 20px;
+      border-radius: 14px;
+      background: var(--white);
+      text-decoration: none;
+      color: var(--navy);
+      border: 2px solid transparent;
+      transition: border-color 0.2s, box-shadow 0.2s, transform 0.2s;
+    }
+
+    .service-btn:hover {
+      border-color: var(--orange);
+      box-shadow: 0 4px 16px rgba(232,98,58,0.15);
+      transform: translateX(3px);
+    }
+
+    .service-emoji { font-size: 20px; flex-shrink: 0; }
+
+    .service-text { flex: 1; }
+    .service-title {
+      font-size: 13.5px;
+      font-weight: 800;
+      color: var(--navy);
+    }
+    .service-sub {
+      font-size: 11.5px;
+      font-weight: 600;
+      color: var(--gray);
+      margin-top: 1px;
+    }
+
+    .service-arrow {
+      font-size: 16px;
+      color: var(--orange);
+      font-weight: 900;
+      transition: transform 0.2s;
+    }
+    .service-btn:hover .service-arrow { transform: translateX(4px); }
+
+    /* ══════════════════════════
+       SECCIÓN 6 — AFILIADOS
+    ══════════════════════════ */
+    .affiliate-chips {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 9px;
+      justify-content: center;
+    }
+
+    .chip {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      background: rgba(255,255,255,0.09);
+      border: 1px solid rgba(255,255,255,0.18);
+      border-radius: 50px;
+      padding: 7px 15px;
+      font-size: 12px;
+      font-weight: 700;
+      color: var(--white);
+      text-decoration: none;
+      transition: background 0.2s, border-color 0.2s, transform 0.2s;
+      white-space: nowrap;
+    }
+
+    .chip:hover {
+      background: var(--orange);
+      border-color: var(--orange);
+      transform: translateY(-2px);
+    }
+
+    .affiliate-note {
+      text-align: center;
+      font-size: 11px;
+      font-weight: 600;
+      color: rgba(255,255,255,0.35);
+      margin-top: 4px;
+    }
+
+    /* ══════════════════════════
+       SECCIÓN 7 — CTA WHATSAPP
+    ══════════════════════════ */
+    .cta-card {
+      background: var(--orange);
+      border-radius: 20px;
+      padding: 24px 22px;
+      text-align: center;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .cta-title {
+      font-size: 18px;
+      font-weight: 900;
+      color: var(--white);
+    }
+
+    .cta-sub {
+      font-size: 13px;
+      font-weight: 600;
+      color: rgba(255,255,255,0.85);
+    }
+
+    .cta-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      background: var(--white);
+      color: var(--orange);
+      font-family: 'Nunito', sans-serif;
+      font-size: 14px;
+      font-weight: 900;
+      border: none;
+      border-radius: 50px;
+      padding: 12px 24px;
+      cursor: pointer;
+      text-decoration: none;
+      margin-top: 4px;
+      transition: transform 0.2s, box-shadow 0.2s;
+    }
+
+    .cta-btn:hover {
+      transform: scale(1.05);
+      box-shadow: 0 6px 20px rgba(0,0,0,0.2);
+    }
+
+    /* ══════════════════════════
+       FOOTER
+    ══════════════════════════ */
+    .footer {
+      text-align: center;
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+      padding-top: 8px;
+    }
+
+    .footer p {
+      font-size: 11.5px;
+      font-weight: 600;
+      color: rgba(255,255,255,0.35);
+    }
+
+    /* ══════════════════════════
+       RESPONSIVE
+    ══════════════════════════ */
+    @media (max-width: 360px) {
+      .demos-grid { grid-template-columns: 1fr; }
+      .social-row { grid-template-columns: 1fr; }
+      .hero-name  { font-size: 19px; }
+    }
+  </style>
+</head>
+<body>
+<div class="page">
+
+  <!-- ① HERO -->
+  <div class="hero fade-in d1">
+    <div class="avatar-wrap">
+      <svg class="avatar-logo" viewBox="0 0 680 540" xmlns="http://www.w3.org/2000/svg">
+        <defs><clipPath id="cc"><circle cx="340" cy="245" r="196"/></clipPath></defs>
+        <circle cx="340" cy="245" r="208" fill="#E8623A"/>
+        <circle cx="340" cy="245" r="200" fill="#1E3A5F"/>
+        <circle cx="340" cy="245" r="196" fill="#16304f"/>
+        <g fill="#F5F0E8" opacity="0.55">
+          <circle cx="215" cy="120" r="1.5"/><circle cx="255" cy="103" r="1"/>
+          <circle cx="295" cy="118" r="1.5"/><circle cx="378" cy="100" r="1"/>
+          <circle cx="418" cy="115" r="1.5"/><circle cx="458" cy="128" r="1"/>
+          <circle cx="195" cy="148" r="1"/><circle cx="478" cy="142" r="1.5"/>
+          <circle cx="498" cy="118" r="1"/><circle cx="338" cy="98" r="1.5"/>
+        </g>
+        <circle cx="462" cy="138" r="19" fill="#F5E8C0"/>
+        <circle cx="472" cy="132" r="16" fill="#16304f"/>
+        <polygon points="140,325 225,182 308,268 375,192 445,228 528,165 600,272 600,390 140,390" fill="#0c2040" clip-path="url(#cc)"/>
+        <polygon points="225,182 241,206 209,206" fill="#F5F0E8" opacity="0.85"/>
+        <polygon points="375,192 389,214 361,214" fill="#F5F0E8" opacity="0.8"/>
+        <polygon points="528,165 543,190 513,190" fill="#F5F0E8" opacity="0.85"/>
+        <polygon points="140,345 205,228 272,288 342,212 412,252 482,192 548,244 600,302 600,390 140,390" fill="#1E3A5F" clip-path="url(#cc)"/>
+        <polygon points="140,365 195,272 255,312 315,242 375,278 435,222 495,262 548,288 600,345 600,440 140,440" fill="#2a4f7c" clip-path="url(#cc)"/>
+        <polygon points="315,242 329,265 301,265" fill="#F5F0E8" opacity="0.85"/>
+        <polygon points="435,222 449,246 421,246" fill="#F5F0E8" opacity="0.8"/>
+        <rect x="140" y="400" width="400" height="90" fill="#0d1e35" clip-path="url(#cc)"/>
+        <g clip-path="url(#cc)">
+          <polygon points="220,405 229,372 238,405" fill="#0a1c2e"/>
+          <polygon points="218,392 229,358 240,392" fill="#112030"/>
+          <polygon points="255,405 263,378 271,405" fill="#0a1c2e"/>
+          <polygon points="395,405 403,375 411,405" fill="#0a1c2e"/>
+          <polygon points="428,405 437,380 446,405" fill="#0a1c2e"/>
+          <polygon points="426,392 437,366 448,392" fill="#112030"/>
+        </g>
+        <g transform="translate(482,188) rotate(-22)">
+          <ellipse cx="0" cy="0" rx="15" ry="4" fill="#F5F0E8" opacity="0.88"/>
+          <polygon points="-3,-5 5,0 -3,5" fill="#F5F0E8" opacity="0.88"/>
+          <polygon points="-9,-5 -2,-5 -5,-1" fill="#F5F0E8" opacity="0.65"/>
+          <polygon points="-7,2 1,2 -3,-2" fill="#F5F0E8" opacity="0.65"/>
+        </g>
+        <g transform="translate(462,372)" opacity="0.65">
+          <circle cx="0" cy="0" r="17" fill="none" stroke="#E8623A" stroke-width="1"/>
+          <polygon points="0,-13 2.5,-4 0,-6.5 -2.5,-4" fill="#F5F0E8"/>
+          <polygon points="0,13 2.5,4 0,6.5 -2.5,4" fill="#F5F0E8" opacity="0.45"/>
+          <polygon points="13,0 4,2.5 6.5,0 4,-2.5" fill="#F5F0E8" opacity="0.45"/>
+          <polygon points="-13,0 -4,2.5 -6.5,0 -4,-2.5" fill="#F5F0E8" opacity="0.45"/>
+          <circle cx="0" cy="0" r="2.5" fill="#E8623A"/>
+          <text font-family="sans-serif" font-size="6.5" font-weight="700" fill="#F5F0E8" text-anchor="middle" x="0" y="-16" opacity="0.8">N</text>
+        </g>
+        <text font-family="Arial,sans-serif" font-size="13" font-weight="700" fill="#E8623A" text-anchor="middle" letter-spacing="7" x="340" y="452">AGENCIA</text>
+        <line x1="210" y1="458" x2="470" y2="458" stroke="#E8623A" stroke-width="0.8" opacity="0.5"/>
+        <text font-family="Arial Black,Arial,sans-serif" font-size="42" font-weight="900" fill="#FFFFFF" text-anchor="middle" letter-spacing="3" x="340" y="496">VIAJANDO</text>
+        <line x1="195" y1="504" x2="316" y2="504" stroke="#E8623A" stroke-width="1.5"/>
+        <circle cx="340" cy="504" r="3.5" fill="#E8623A"/>
+        <line x1="364" y1="504" x2="485" y2="504" stroke="#E8623A" stroke-width="1.5"/>
+        <text font-family="Arial Black,Arial,sans-serif" font-size="20" font-weight="700" fill="#F5F0E8" text-anchor="middle" letter-spacing="8" x="340" y="524">ANDO</text>
+        <g fill="#E8623A" opacity="0.45">
+          <circle cx="340" cy="39" r="3"/><circle cx="340" cy="451" r="3"/>
+          <circle cx="135" cy="245" r="3"/><circle cx="545" cy="245" r="3"/>
+          <circle cx="193" cy="88" r="2"/><circle cx="487" cy="88" r="2"/>
+        </g>
+      </svg>
+      <span class="avatar-badge">🌍</span>
+    </div>
+    <div class="hero-name">Mate &amp; Nata</div>
+    <div class="hero-handle">@andamosviajandoco</div>
+    <p class="hero-bio">
+      Viajamos el mundo con presupuesto mochilero<br>
+      🌍 Colombianos · 20+ países · Te enseñamos cómo
+    </p>
+    <div class="badges">
+      <span class="badge">✈️ 20+ países</span>
+      <span class="badge">🏄 Surf &amp; Mar</span>
+      <span class="badge">💻 Remoto</span>
+      <span class="badge">🇨🇴 Colombia</span>
+    </div>
+  </div>
+
+  <!-- ② REDES SOCIALES -->
+  <div class="social-row fade-in d2">
+    <a href="https://www.tiktok.com/@andamosviajandoco" class="social-btn tiktok" target="_blank" rel="noopener noreferrer">
+      <div class="social-icon">
+        <svg viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
+          <path d="M19.59 6.69a4.83 4.83 0 01-3.77-4.25V2h-3.45v13.67a2.89 2.89 0 01-2.88 2.5 2.89 2.89 0 01-2.89-2.89 2.89 2.89 0 012.89-2.89c.28 0 .54.04.79.1V9.01a6.27 6.27 0 00-.79-.05 6.34 6.34 0 00-6.34 6.34 6.34 6.34 0 006.34 6.34 6.34 6.34 0 006.33-6.34V8.69a8.18 8.18 0 004.79 1.53V6.77a4.85 4.85 0 01-1.02-.08z"/>
+        </svg>
+      </div>
+      <div class="social-text">
+        <div class="social-name">@andamosviajandoco</div>
+        <div class="social-sub">27K seguidores · Videos diarios</div>
+      </div>
+    </a>
+
+    <a href="https://www.instagram.com/andamosviajandoco" class="social-btn instagram" target="_blank" rel="noopener noreferrer">
+      <div class="social-icon">
+        <svg viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
+          <path d="M12 2.163c3.204 0 3.584.012 4.85.07 3.252.148 4.771 1.691 4.919 4.919.058 1.265.069 1.645.069 4.849 0 3.205-.012 3.584-.069 4.849-.149 3.225-1.664 4.771-4.919 4.919-1.266.058-1.644.07-4.85.07-3.204 0-3.584-.012-4.849-.07-3.26-.149-4.771-1.699-4.919-4.92-.058-1.265-.07-1.644-.07-4.849 0-3.204.013-3.583.07-4.849.149-3.227 1.664-4.771 4.919-4.919 1.266-.057 1.645-.069 4.849-.069zm0-2.163c-3.259 0-3.667.014-4.947.072-4.358.2-6.78 2.618-6.98 6.98-.059 1.281-.073 1.689-.073 4.948 0 3.259.014 3.668.072 4.948.2 4.358 2.618 6.78 6.98 6.98 1.281.058 1.689.072 4.948.072 3.259 0 3.668-.014 4.948-.072 4.354-.2 6.782-2.618 6.979-6.98.059-1.28.073-1.689.073-4.948 0-3.259-.014-3.667-.072-4.947-.196-4.354-2.617-6.78-6.979-6.98-1.281-.059-1.69-.073-4.949-.073zm0 5.838c-3.403 0-6.162 2.759-6.162 6.162s2.759 6.163 6.162 6.163 6.162-2.759 6.162-6.163c0-3.403-2.759-6.162-6.162-6.162zm0 10.162c-2.209 0-4-1.79-4-4 0-2.209 1.791-4 4-4s4 1.791 4 4c0 2.21-1.791 4-4 4zm6.406-11.845c-.796 0-1.441.645-1.441 1.44s.645 1.44 1.441 1.44c.795 0 1.439-.645 1.439-1.44s-.644-1.44-1.439-1.44z"/>
+        </svg>
+      </div>
+      <div class="social-text">
+        <div class="social-name">@andamosviajandoco</div>
+        <div class="social-sub">Fotos y reels de viajes</div>
+      </div>
+    </a>
+  </div>
+
+  <!-- ③ SITIO WEB PRINCIPAL -->
+  <a href="https://agenciaviajandoando.com" class="website-btn fade-in d3" target="_blank" rel="noopener noreferrer">
+    <span class="website-emoji">✈️</span>
+    <div class="website-text">
+      <div class="website-title">agenciaviajandoando.com</div>
+      <div class="website-sub">Itinerarios · Cotizaciones · Guías · Grupales</div>
+    </div>
+    <span class="website-arrow">→</span>
+  </a>
+
+  <!-- ④ DEMOS INTERACTIVOS -->
+  <div class="fade-in d4">
+    <div class="section-title">🎮 Demos en vivo</div>
+  </div>
+
+  <div class="demos-grid fade-in d4">
+    <a href="https://deft-crostata-fd2978.netlify.app" class="demo-card" data-accent="teal" target="_blank" rel="noopener noreferrer">
+      <div class="demo-top">
+        <span class="demo-emoji">🗺️</span>
+        <span class="demo-badge">FREE</span>
+      </div>
+      <div class="demo-title">Portal Marruecos</div>
+      <div class="demo-sub">Demo itinerario interactivo</div>
+    </a>
+
+    <a href="https://melodious-kashata-1b59f5.netlify.app" class="demo-card" data-accent="orange" target="_blank" rel="noopener noreferrer">
+      <div class="demo-top">
+        <span class="demo-emoji">✈️</span>
+        <span class="demo-badge">DEMO</span>
+      </div>
+      <div class="demo-title">Cotización en vivo</div>
+      <div class="demo-sub">10 destinos desde BOG</div>
+    </a>
+
+    <a href="https://resplendent-phoenix-e401ff.netlify.app" class="demo-card" data-accent="green" target="_blank" rel="noopener noreferrer">
+      <div class="demo-top">
+        <span class="demo-emoji">💻</span>
+        <span class="demo-badge">NEW</span>
+      </div>
+      <div class="demo-title">CV + LinkedIn</div>
+      <div class="demo-sub">Antes vs después</div>
+    </a>
+
+    <a href="https://dancing-cocada-0491fd.netlify.app" class="demo-card" data-accent="purple" target="_blank" rel="noopener noreferrer">
+      <div class="demo-top">
+        <span class="demo-emoji">🇮🇩</span>
+        <span class="demo-badge">GRATIS</span>
+      </div>
+      <div class="demo-title">Guía de Bali 2025</div>
+      <div class="demo-sub">6 tabs interactivos</div>
+    </a>
+  </div>
+
+  <!-- ⑤ SERVICIOS -->
+  <div class="fade-in d5">
+    <div class="section-title">💼 Nuestros servicios</div>
+  </div>
+
+  <div class="services-list fade-in d5">
+    <a href="https://agenciaviajandoando.com/servicios/itinerarios" class="service-btn" target="_blank" rel="noopener noreferrer">
+      <span class="service-emoji">🗺</span>
+      <div class="service-text">
+        <div class="service-title">Itinerario Personalizado</div>
+        <div class="service-sub">Desde $120.000 COP · Entrega 24–48h</div>
+      </div>
+      <span class="service-arrow">→</span>
+    </a>
+
+    <a href="https://agenciaviajandoando.com/servicios/agencia" class="service-btn" target="_blank" rel="noopener noreferrer">
+      <span class="service-emoji">✈️</span>
+      <div class="service-text">
+        <div class="service-title">Agencia Low Cost</div>
+        <div class="service-sub">Cotizamos vuelo + hotel en 2 horas</div>
+      </div>
+      <span class="service-arrow">→</span>
+    </a>
+
+    <a href="https://agenciaviajandoando.com/servicios/grupales" class="service-btn" target="_blank" rel="noopener noreferrer">
+      <span class="service-emoji">👥</span>
+      <div class="service-text">
+        <div class="service-title">Viajes Grupales</div>
+        <div class="service-sub">Bali · Costa Rica · Marruecos · Europa</div>
+      </div>
+      <span class="service-arrow">→</span>
+    </a>
+
+    <a href="https://agenciaviajandoando.com/servicios/guias" class="service-btn" target="_blank" rel="noopener noreferrer">
+      <span class="service-emoji">📖</span>
+      <div class="service-text">
+        <div class="service-title">Guías de Destino</div>
+        <div class="service-sub">Desde $35.000 COP · Acceso inmediato</div>
+      </div>
+      <span class="service-arrow">→</span>
+    </a>
+
+    <a href="https://agenciaviajandoando.com/servicios/trabajo-remoto" class="service-btn" target="_blank" rel="noopener noreferrer">
+      <span class="service-emoji">💻</span>
+      <div class="service-text">
+        <div class="service-title">Asesoría Nómada Digital</div>
+        <div class="service-sub">CV + LinkedIn + Estrategia remoto</div>
+      </div>
+      <span class="service-arrow">→</span>
+    </a>
+
+    <a href="https://agenciaviajandoando.com/servicios/visas" class="service-btn" target="_blank" rel="noopener noreferrer">
+      <span class="service-emoji">🛂</span>
+      <div class="service-text">
+        <div class="service-title">Asesoría de Visas</div>
+        <div class="service-sub">Te guiamos en todo el proceso</div>
+      </div>
+      <span class="service-arrow">→</span>
+    </a>
+  </div>
+
+  <!-- ⑥ AFILIADOS -->
+  <div class="fade-in d6">
+    <div class="section-title">🤝 Herramientas que usamos</div>
+  </div>
+
+  <div class="fade-in d6">
+    <div class="affiliate-chips">
+      <a href="https://wise.com" class="chip" target="_blank" rel="noopener noreferrer">💳 Wise</a>
+      <a href="https://holafly.com" class="chip" target="_blank" rel="noopener noreferrer">📱 Holafly eSIM</a>
+      <a href="https://booking.com" class="chip" target="_blank" rel="noopener noreferrer">🏨 Booking.com</a>
+      <a href="https://viator.com" class="chip" target="_blank" rel="noopener noreferrer">🎯 Viator</a>
+      <a href="https://worldnomads.com" class="chip" target="_blank" rel="noopener noreferrer">🛡 WorldNomads</a>
+      <a href="https://travelpayouts.com" class="chip" target="_blank" rel="noopener noreferrer">✈️ Travelpayouts</a>
+    </div>
+    <p class="affiliate-note">Links de afiliado — nos ayudas usando estos 🧡</p>
+  </div>
+
+  <!-- ⑦ CTA WHATSAPP -->
+  <div class="cta-card fade-in d7">
+    <div class="cta-title">¿Listo para viajar? 🚀</div>
+    <div class="cta-sub">Escríbenos y planeamos tu viaje juntos</div>
+    <a
+      href="https://wa.me/573153652427?text=Hola!%20Vi%20su%20linktree%20y%20quiero%20planear%20mi%20viaje%20%E2%9C%88%EF%B8%8F"
+      class="cta-btn"
+      target="_blank"
+      rel="noopener noreferrer"
+    >
+      💬 Escribir por WhatsApp
+    </a>
+  </div>
+
+  <!-- ⑧ FOOTER -->
+  <div class="footer fade-in d8">
+    <p>© 2025 Viajando Ando · @andamosviajandoco</p>
+    <p>Hecho con 🧡 desde Colombia 🇨🇴</p>
+  </div>
+
+</div>
+</body>
+</html>
+<!--
+INSTRUCCIONES PARA SUBIR A GITHUB PAGES:
+1. Crear repositorio nuevo en github.com (ej: "linktree")
+2. Subir este index.html como único archivo
+3. Settings → Pages → Deploy from branch → main
+4. URL quedará: https://[usuario].github.io/linktree
+
+NOTA: Reemplaza los links de afiliados en la sección 6
+con tus URLs personales de cada programa.
+-->
